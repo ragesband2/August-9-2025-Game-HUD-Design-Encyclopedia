@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game HUD Design Encyclopedia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --secondary: #ff00aa;
+            --accent: #ffcc00;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0ff;
+            --card-bg: rgba(20, 20, 40, 0.8);
+            --border: rgba(0, 255, 204, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 255, 204, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(0, 255, 204, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: rgba(20, 20, 40, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--light);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            border: none;
+            color: var(--darker);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--secondary);
+            box-shadow: 0 0 15px rgba(255, 0, 170, 0.5);
+        }
+
+        /* Category Section */
+        .categories {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 204, 0.2);
+            border-color: var(--primary);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .category-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .hud-item {
+            background: rgba(10, 10, 26, 0.6);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .hud-item:hover {
+            background: rgba(0, 255, 204, 0.1);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .hud-item-number {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .hud-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 26, 0.9);
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: var(--primary);
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--darker);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-example {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .example-title {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <div>
+                        <h1>HUD Design Encyclopedia</h1>
+                        <div class="tagline">100 Essential Game UI Elements</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#core">Core Elements</a></li>
+                        <li><a href="#combat">Combat</a></li>
+                        <li><a href="#navigation">Navigation</a></li>
+                        <li><a href="#character">Character</a></li>
+                        <li><a href="#vehicle">Vehicle</a></li>
+                        <li><a href="#contextual">Contextual</a></li>
+                        <li><a href="#gamestate">Game State</a></li>
+                        <li><a href="#modern">Modern</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Game HUD Design Encyclopedia</h2>
+            <p>Explore 100 essential heads-up display elements used in modern video games. From core health indicators to advanced contextual interfaces, discover the building blocks of immersive game UI design.</p>
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search HUD elements (e.g., 'health bar', 'ammo counter')">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <main class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>HUD Element Categories</h2>
+                <p>Game UI components organized by functional categories for easy reference</p>
+            </div>
+
+            <div class="category-grid">
+                <!-- Category 1: Core Player Status -->
+                <div class="category-card" id="core">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="category-title">Core Player Status</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="1">
+                            <div class="hud-item-number">1</div>
+                            <div class="hud-item-name">Health Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="2">
+                            <div class="hud-item-number">2</div>
+                            <div class="hud-item-name">Health Number</div>
+                        </div>
+                        <div class="hud-item" data-id="3">
+                            <div class="hud-item-number">3</div>
+                            <div class="hud-item-name">Shield Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="4">
+                            <div class="hud-item-number">4</div>
+                            <div class="hud-item-name">Shield Number</div>
+                        </div>
+                        <div class="hud-item" data-id="5">
+                            <div class="hud-item-number">5</div>
+                            <div class="hud-item-name">Stamina Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="6">
+                            <div class="hud-item-number">6</div>
+                            <div class="hud-item-name">Stamina Number</div>
+                        </div>
+                        <div class="hud-item" data-id="7">
+                            <div class="hud-item-number">7</div>
+                            <div class="hud-item-name">Mana Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="8">
+                            <div class="hud-item-number">8</div>
+                            <div class="hud-item-name">Mana Number</div>
+                        </div>
+                        <div class="hud-item" data-id="9">
+                            <div class="hud-item-number">9</div>
+                            <div class="hud-item-name">Oxygen Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="10">
+                            <div class="hud-item-number">10</div>
+                            <div class="hud-item-name">Oxygen Number</div>
+                        </div>
+                        <div class="hud-item" data-id="11">
+                            <div class="hud-item-number">11</div>
+                            <div class="hud-item-name">Hunger Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="12">
+                            <div class="hud-item-number">12</div>
+                            <div class="hud-item-name">Thirst Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="13">
+                            <div class="hud-item-number">13</div>
+                            <div class="hud-item-name">Temperature</div>
+                        </div>
+                        <div class="hud-item" data-id="14">
+                            <div class="hud-item-number">14</div>
+                            <div class="hud-item-name">Radiation Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="15">
+                            <div class="hud-item-number">15</div>
+                            <div class="hud-item-name">Status Effects</div>
+                        </div>
+                        <div class="hud-item" data-id="16">
+                            <div class="hud-item-number">16</div>
+                            <div class="hud-item-name">Effect Timers</div>
+                        </div>
+                        <div class="hud-item" data-id="17">
+                            <div class="hud-item-number">17</div>
+                            <div class="hud-item-name">XP Bar</div>
+                        </div>
+                        <div class="hud-item" data-id="18">
+                            <div class="hud-item-number">18</div>
+                            <div class="hud-item-name">XP Number</div>
+                        </div>
+                        <div class="hud-item" data-id="19">
+                            <div class="hud-item-number">19</div>
+                            <div class="hud-item-name">Level Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="20">
+                            <div class="hud-item-number">20</div>
+                            <div class="hud-item-name">Currency Display</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Combat & Action -->
+                <div class="category-card" id="combat">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <h3 class="category-title">Combat & Action</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="21">
+                            <div class="hud-item-number">21</div>
+                            <div class="hud-item-name">Ammo Counter</div>
+                        </div>
+                        <div class="hud-item" data-id="22">
+                            <div class="hud-item-number">22</div>
+                            <div class="hud-item-name">Ammo Reserve</div>
+                        </div>
+                        <div class="hud-item" data-id="23">
+                            <div class="hud-item-number">23</div>
+                            <div class="hud-item-name">Weapon Icon</div>
+                        </div>
+                        <div class="hud-item" data-id="24">
+                            <div class="hud-item-number">24</div>
+                            <div class="hud-item-name">Weapon Name</div>
+                        </div>
+                        <div class="hud-item" data-id="25">
+                            <div class="hud-item-number">25</div>
+                            <div class="hud-item-name">Fire Mode</div>
+                        </div>
+                        <div class="hud-item" data-id="26">
+                            <div class="hud-item-number">26</div>
+                            <div class="hud-item-name">Reload Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="27">
+                            <div class="hud-item-number">27</div>
+                            <div class="hud-item-name">Ability Icons</div>
+                        </div>
+                        <div class="hud-item" data-id="28">
+                            <div class="hud-item-number">28</div>
+                            <div class="hud-item-name">Cooldown Timers</div>
+                        </div>
+                        <div class="hud-item" data-id="29">
+                            <div class="hud-item-number">29</div>
+                            <div class="hud-item-name">Grenade Count</div>
+                        </div>
+                        <div class="hud-item" data-id="30">
+                            <div class="hud-item-number">30</div>
+                            <div class="hud-item-name">Melee Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="31">
+                            <div class="hud-item-number">31</div>
+                            <div class="hud-item-name">Combo Counter</div>
+                        </div>
+                        <div class="hud-item" data-id="32">
+                            <div class="hud-item-number">32</div>
+                            <div class="hud-item-name">Critical Hit</div>
+                        </div>
+                        <div class="hud-item" data-id="33">
+                            <div class="hud-item-number">33</div>
+                            <div class="hud-item-name">Hit Marker</div>
+                        </div>
+                        <div class="hud-item" data-id="34">
+                            <div class="hud-item-number">34</div>
+                            <div class="hud-item-name">Damage Numbers</div>
+                        </div>
+                        <div class="hud-item" data-id="35">
+                            <div class="hud-item-number">35</div>
+                            <div class="hud-item-name">Lock-On Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="36">
+                            <div class="hud-item-number">36</div>
+                            <div class="hud-item-name">ADS Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="37">
+                            <div class="hud-item-number">37</div>
+                            <div class="hud-item-name">Recoil Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="38">
+                            <div class="hud-item-number">38</div>
+                            <div class="hud-item-name">Spread Indicator</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Navigation & Objectives -->
+                <div class="category-card" id="navigation">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3 class="category-title">Navigation & Objectives</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="39">
+                            <div class="hud-item-number">39</div>
+                            <div class="hud-item-name">Minimap</div>
+                        </div>
+                        <div class="hud-item" data-id="40">
+                            <div class="hud-item-number">40</div>
+                            <div class="hud-item-name">Compass</div>
+                        </div>
+                        <div class="hud-item" data-id="41">
+                            <div class="hud-item-number">41</div>
+                            <div class="hud-item-name">Objective Marker</div>
+                        </div>
+                        <div class="hud-item" data-id="42">
+                            <div class="hud-item-number">42</div>
+                            <div class="hud-item-name">Objective Text</div>
+                        </div>
+                        <div class="hud-item" data-id="43">
+                            <div class="hud-item-number">43</div>
+                            <div class="hud-item-name">Waypoint Marker</div>
+                        </div>
+                        <div class="hud-item" data-id="44">
+                            <div class="hud-item-number">44</div>
+                            <div class="hud-item-name">Quest Log</div>
+                        </div>
+                        <div class="hud-item" data-id="45">
+                            <div class="hud-item-number">45</div>
+                            <div class="hud-item-name">Sub-Objectives</div>
+                        </div>
+                        <div class="hud-item" data-id="46">
+                            <div class="hud-item-number">46</div>
+                            <div class="hud-item-name">Distance to Goal</div>
+                        </div>
+                        <div class="hud-item" data-id="47">
+                            <div class="hud-item-number">47</div>
+                            <div class="hud-item-name">Map Ping System</div>
+                        </div>
+                        <div class="hud-item" data-id="48">
+                            <div class="hud-item-number">48</div>
+                            <div class="hud-item-name">Location Name</div>
+                        </div>
+                        <div class="hud-item" data-id="49">
+                            <div class="hud-item-number">49</div>
+                            <div class="hud-item-name">Pathfinding</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Character & Inventory -->
+                <div class="category-card" id="character">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="category-title">Character & Inventory</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="50">
+                            <div class="hud-item-number">50</div>
+                            <div class="hud-item-name">Inventory Icon</div>
+                        </div>
+                        <div class="hud-item" data-id="51">
+                            <div class="hud-item-number">51</div>
+                            <div class="hud-item-name">Quick Slots</div>
+                        </div>
+                        <div class="hud-item" data-id="52">
+                            <div class="hud-item-number">52</div>
+                            <div class="hud-item-name">Slot Highlight</div>
+                        </div>
+                        <div class="hud-item" data-id="53">
+                            <div class="hud-item-number">53</div>
+                            <div class="hud-item-name">Equipment Slots</div>
+                        </div>
+                        <div class="hud-item" data-id="54">
+                            <div class="hud-item-number">54</div>
+                            <div class="hud-item-name">Character Portrait</div>
+                        </div>
+                        <div class="hud-item" data-id="55">
+                            <div class="hud-item-number">55</div>
+                            <div class="hud-item-name">Party Status</div>
+                        </div>
+                        <div class="hud-item" data-id="56">
+                            <div class="hud-item-number">56</div>
+                            <div class="hud-item-name">Pet Status</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Vehicle & Mount HUDs -->
+                <div class="category-card" id="vehicle">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="category-title">Vehicle & Mount HUDs</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="57">
+                            <div class="hud-item-number">57</div>
+                            <div class="hud-item-name">Vehicle Health</div>
+                        </div>
+                        <div class="hud-item" data-id="58">
+                            <div class="hud-item-number">58</div>
+                            <div class="hud-item-name">Speedometer</div>
+                        </div>
+                        <div class="hud-item" data-id="59">
+                            <div class="hud-item-number">59</div>
+                            <div class="hud-item-name">Tachometer</div>
+                        </div>
+                        <div class="hud-item" data-id="60">
+                            <div class="hud-item-number">60</div>
+                            <div class="hud-item-name">Fuel Gauge</div>
+                        </div>
+                        <div class="hud-item" data-id="61">
+                            <div class="hud-item-number">61</div>
+                            <div class="hud-item-name">Vehicle Ammo</div>
+                        </div>
+                        <div class="hud-item" data-id="62">
+                            <div class="hud-item-number">62</div>
+                            <div class="hud-item-name">Boost Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="63">
+                            <div class="hud-item-number">63</div>
+                            <div class="hud-item-name">Landing Gear</div>
+                        </div>
+                        <div class="hud-item" data-id="64">
+                            <div class="hud-item-number">64</div>
+                            <div class="hud-item-name">System Status</div>
+                        </div>
+                        <div class="hud-item" data-id="65">
+                            <div class="hud-item-number">65</div>
+                            <div class="hud-item-name">Mount Stamina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 6: Contextual & Interactive -->
+                <div class="category-card" id="contextual">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-hand-pointer"></i>
+                        </div>
+                        <h3 class="category-title">Contextual & Interactive</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="66">
+                            <div class="hud-item-number">66</div>
+                            <div class="hud-item-name">Interaction Prompt</div>
+                        </div>
+                        <div class="hud-item" data-id="67">
+                            <div class="hud-item-number">67</div>
+                            <div class="hud-item-name">Loot Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="68">
+                            <div class="hud-item-number">68</div>
+                            <div class="hud-item-name">Talk Icon</div>
+                        </div>
+                        <div class="hud-item" data-id="69">
+                            <div class="hud-item-number">69</div>
+                            <div class="hud-item-name">Stance Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="70">
+                            <div class="hud-item-number">70</div>
+                            <div class="hud-item-name">Stealth Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="71">
+                            <div class="hud-item-number">71</div>
+                            <div class="hud-item-name">Sound Meter</div>
+                        </div>
+                        <div class="hud-item" data-id="72">
+                            <div class="hud-item-number">72</div>
+                            <div class="hud-item-name">Cover Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="73">
+                            <div class="hud-item-number">73</div>
+                            <div class="hud-item-name">Grappling Hook</div>
+                        </div>
+                        <div class="hud-item" data-id="74">
+                            <div class="hud-item-number">74</div>
+                            <div class="hud-item-name">Climbing Progress</div>
+                        </div>
+                        <div class="hud-item" data-id="75">
+                            <div class="hud-item-number">75</div>
+                            <div class="hud-item-name">Swimming Depth</div>
+                        </div>
+                        <div class="hud-item" data-id="76">
+                            <div class="hud-item-number">76</div>
+                            <div class="hud-item-name">QTE Prompt</div>
+                        </div>
+                        <div class="hud-item" data-id="77">
+                            <div class="hud-item-number">77</div>
+                            <div class="hud-item-name">Dialogue Choice</div>
+                        </div>
+                        <div class="hud-item" data-id="78">
+                            <div class="hud-item-number">78</div>
+                            <div class="hud-item-name">Crafting Queue</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 7: Game State & System -->
+                <div class="category-card" id="gamestate">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="category-title">Game State & System</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="79">
+                            <div class="hud-item-number">79</div>
+                            <div class="hud-item-name">Score Display</div>
+                        </div>
+                        <div class="hud-item" data-id="80">
+                            <div class="hud-item-number">80</div>
+                            <div class="hud-item-name">Time Limit</div>
+                        </div>
+                        <div class="hud-item" data-id="81">
+                            <div class="hud-item-number">81</div>
+                            <div class="hud-item-name">Round Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="82">
+                            <div class="hud-item-number">82</div>
+                            <div class="hud-item-name">K/D Ratio</div>
+                        </div>
+                        <div class="hud-item" data-id="83">
+                            <div class="hud-item-number">83</div>
+                            <div class="hud-item-name">Team Status</div>
+                        </div>
+                        <div class="hud-item" data-id="84">
+                            <div class="hud-item-number">84</div>
+                            <div class="hud-item-name">Ping Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="85">
+                            <div class="hud-item-number">85</div>
+                            <div class="hud-item-name">FPS Counter</div>
+                        </div>
+                        <div class="hud-item" data-id="86">
+                            <div class="hud-item-number">86</div>
+                            <div class="hud-item-name">Notification Feed</div>
+                        </div>
+                        <div class="hud-item" data-id="87">
+                            <div class="hud-item-number">87</div>
+                            <div class="hud-item-name">Warning Icons</div>
+                        </div>
+                        <div class="hud-item" data-id="88">
+                            <div class="hud-item-number">88</div>
+                            <div class="hud-item-name">Pause Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="89">
+                            <div class="hud-item-number">89</div>
+                            <div class="hud-item-name">Saving Icon</div>
+                        </div>
+                        <div class="hud-item" data-id="90">
+                            <div class="hud-item-number">90</div>
+                            <div class="hud-item-name">Achievement Popup</div>
+                        </div>
+                        <div class="hud-item" data-id="91">
+                            <div class="hud-item-number">91</div>
+                            <div class="hud-item-name">Level Up Notification</div>
+                        </div>
+                        <div class="hud-item" data-id="92">
+                            <div class="hud-item-number">92</div>
+                            <div class="hud-item-name">Voice Chat Indicator</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 8: Modern & Advanced -->
+                <div class="category-card" id="modern">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 class="category-title">Modern & Advanced</h3>
+                    </div>
+                    <div class="category-items">
+                        <div class="hud-item" data-id="93">
+                            <div class="hud-item-number">93</div>
+                            <div class="hud-item-name">Diegetic UI</div>
+                        </div>
+                        <div class="hud-item" data-id="94">
+                            <div class="hud-item-number">94</div>
+                            <div class="hud-item-name">Dynamic HUD</div>
+                        </div>
+                        <div class="hud-item" data-id="95">
+                            <div class="hud-item-number">95</div>
+                            <div class="hud-item-name">Objective Pathing</div>
+                        </div>
+                        <div class="hud-item" data-id="96">
+                            <div class="hud-item-number">96</div>
+                            <div class="hud-item-name">Resource Indicator</div>
+                        </div>
+                        <div class="hud-item" data-id="97">
+                            <div class="hud-item-number">97</div>
+                            <div class="hud-item-name">Interaction Clues</div>
+                        </div>
+                        <div class="hud-item" data-id="98">
+                            <div class="hud-item-number">98</div>
+                            <div class="hud-item-name">Accessibility Options</div>
+                        </div>
+                        <div class="hud-item" data-id="99">
+                            <div class="hud-item-number">99</div>
+                            <div class="hud-item-name">Customizable HUD</div>
+                        </div>
+                        <div class="hud-item" data-id="100">
+                            <div class="hud-item-number">100</div>
+                            <div class="hud-item-name">HUD Opacity Control</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    © 2023 Game HUD Design Encyclopedia | All rights reserved
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="hudModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">HUD Element</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description" id="modalDescription">Description goes here...</p>
+                <div class="modal-example">
+                    <h4 class="example-title">Design Example</h4>
+                    <p id="modalExample">Example details...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // HUD Element Database
+        const hudElements = {
+            1: {
+                name: "Health Bar",
+                description: "Visual representation of remaining health (e.g., red bar, hearts, silhouette).",
+                example: "Commonly displayed as a horizontal bar at the top or bottom of the screen, changing color from green to red as health decreases."
+            },
+            2: {
+                name: "Health Number",
+                description: "Numerical value of current health (e.g., 100/100).",
+                example: "Often displayed next to the health bar for precise health tracking, especially in RPGs and strategy games."
+            },
+            3: {
+                name: "Shield/Armor Bar",
+                description: "Represents protective layer above health (often blue).",
+                example: "Common in sci-fi and futuristic games, depletes before health and regenerates over time."
+            },
+            4: {
+                name: "Shield/Armor Number",
+                description: "Numerical value of current shield/armor.",
+                example: "Displayed next to the shield bar for precise tracking of protection levels."
+            },
+            5: {
+                name: "Stamina/Energy Bar",
+                description: "Depletes with actions (sprinting, jumping, abilities), regenerates over time (often yellow/green).",
+                example: "Essential in action-adventure games, displayed as a circular or horizontal bar that depletes with exertion."
+            },
+            6: {
+                name: "Stamina/Energy Number",
+                description: "Numerical value of current stamina/energy.",
+                example: "Provides precise tracking for resource management in survival and action games."
+            },
+            7: {
+                name: "Mana/Magic Bar",
+                description: "Resource for casting spells/abilities (often blue).",
+                example: "Fundamental in RPGs and fantasy games, displayed as a bar that depletes with spell usage."
+            },
+            8: {
+                name: "Mana/Magic Number",
+                description: "Numerical value of current mana/magic.",
+                example: "Allows precise tracking of magical resources for spellcasters in RPGs."
+            },
+            9: {
+                name: "Oxygen Bar",
+                description: "Crucial for underwater/airless environments (often blue/white).",
+                example: "Essential in underwater levels or space games, displayed as a bar that depletes when submerged."
+            },
+            10: {
+                name: "Oxygen Number",
+                description: "Numerical value of current oxygen level.",
+                example: "Provides precise oxygen tracking for survival in hazardous environments."
+            },
+            11: {
+                name: "Hunger/Food Meter",
+                description: "Depletes over time, affects health/stamina (often stomach icon or bar).",
+                example: "Common in survival games, displayed as an icon that changes color or a bar that depletes."
+            },
+            12: {
+                name: "Thirst Meter",
+                description: "Similar to hunger (often water drop icon or bar).",
+                example: "Essential in hardcore survival games, displayed as a water drop icon that empties over time."
+            },
+            13: {
+                name: "Temperature Gauge",
+                description: "Indicates environmental heat/cold stress (thermometer icon).",
+                example: "Important in survival games with extreme environments, displayed as a thermometer with color zones."
+            },
+            14: {
+                name: "Radiation/Poison Meter",
+                description: "Shows exposure to environmental hazards (Geiger counter sound/icon, toxic bar).",
+                example: "Critical in post-apocalyptic or toxic environment games, displayed with warning icons and sound cues."
+            },
+            15: {
+                name: "Status Effect Icons",
+                description: "Small icons showing active buffs (positive effects) or debuffs (negative effects like poison, stun, burn).",
+                example: "Displayed near the health bar or in a dedicated status area, with distinct icons for each effect."
+            },
+            16: {
+                name: "Status Effect Timers",
+                description: "Numbers or visual decay on effect icons showing remaining duration.",
+                example: "Displayed as countdown numbers or shrinking circles on status effect icons."
+            },
+            17: {
+                name: "Experience (XP) Bar",
+                description: "Shows progress towards next level/ability unlock.",
+                example: "Fundamental in RPGs, displayed as a bar that fills as XP is gained, often with percentage."
+            },
+            18: {
+                name: "XP Number",
+                description: "Current XP and XP needed for next level (e.g., 450/1000).",
+                example: "Displayed next to the XP bar for precise tracking of progression."
+            },
+            19: {
+                name: "Level Indicator",
+                description: "Player's current level (e.g., Lvl 15).",
+                example: "Displayed near the character portrait or XP bar to show current progression."
+            },
+            20: {
+                name: "Currency Display",
+                description: "Shows available money/resources (e.g., $500, 100 Gold).",
+                example: "Essential in RPGs and economy-driven games, displayed in a persistent UI element."
+            },
+            21: {
+                name: "Ammo Counter",
+                description: "Current ammunition in the magazine/chamber (e.g., 30).",
+                example: "Critical in FPS games, displayed near the weapon reticle or bottom-right corner."
+            },
+            22: {
+                name: "Ammo Reserve",
+                description: "Total ammunition remaining for that weapon type (e.g., 120).",
+                example: "Displayed next to the ammo counter to show total remaining ammunition."
+            },
+            23: {
+                name: "Weapon Icon",
+                description: "Visual representation of the currently equipped weapon.",
+                example: "Displayed in the weapon HUD area to show which weapon is currently active."
+            },
+            24: {
+                name: "Weapon Name",
+                description: "Text name of the current weapon.",
+                example: "Displayed below or next to the weapon icon for weapon identification."
+            },
+            25: {
+                name: "Fire Mode Indicator",
+                description: "Shows current firing mode (Single, Burst, Auto - often S/B/A).",
+                example: "Essential in tactical shooters, displayed near the weapon HUD."
+            },
+            26: {
+                name: "Reload Indicator/Bar",
+                description: "Shows reload progress (a bar filling up, or 'RELOADING' text).",
+                example: "Critical in FPS games, displayed as a progress bar or text during reload animation."
+            },
+            27: {
+                name: "Ability/Power Icons",
+                description: "Visual representations of available special abilities/powers.",
+                example: "Displayed in a dedicated ability bar, often with cooldown indicators."
+            },
+            28: {
+                name: "Ability Cooldown Timers",
+                description: "Numbers or circular progress bars showing when an ability is ready again.",
+                example: "Displayed as countdown numbers or shrinking circles on ability icons."
+            },
+            29: {
+                name: "Grenade/Throwable Count",
+                description: "Shows number of grenades, throwing knives, etc., available.",
+                example: "Displayed near the weapon HUD or in a dedicated equipment slot."
+            },
+            30: {
+                name: "Melee Weapon Indicator",
+                description: "Shows if a melee weapon is equipped or its charge state.",
+                example: "Displayed when a melee weapon is active, often with charge meter for heavy attacks."
+            },
+            31: {
+                name: "Combo Counter",
+                description: "Tracks consecutive hits/attacks (common in action/fighting games).",
+                example: "Displayed as a rising number during combat sequences in action games."
+            },
+            32: {
+                name: "Critical Hit Indicator",
+                description: "Visual/audio cue for landing a critical strike.",
+                example: "Displayed as special effects, text, or sound when critical damage is dealt."
+            },
+            33: {
+                name: "Hit Marker",
+                description: "Visual feedback (usually an X or marker) confirming a successful hit on an enemy.",
+                example: "Common in FPS games, displayed as a small X or shape at the point of impact."
+            },
+            34: {
+                name: "Damage Numbers",
+                description: "Floating numbers showing damage dealt/received.",
+                example: "Displayed as rising numbers above characters during combat in RPGs and action games."
+            },
+            35: {
+                name: "Lock-On Indicator",
+                description: "Shows when an enemy is targeted/locked (e.g., reticle change, bracket).",
+                example: "Displayed as a bracket or highlight around the targeted enemy in action games."
+            },
+            36: {
+                name: "Aim Down Sights (ADS) Indicator",
+                description: "Often a change in reticle or slight zoom effect.",
+                example: "Displayed as a changed reticle and narrowed view when aiming in FPS games."
+            },
+            37: {
+                name: "Recoil Indicator",
+                description: "Visual representation of weapon kickback (e.g., reticle bounce).",
+                example: "Displayed as reticle movement during sustained fire in shooters."
+            },
+            38: {
+                name: "Spread Indicator",
+                description: "Shows current weapon accuracy/bullet spread (reticle size).",
+                example: "Displayed as reticle expansion when moving or firing rapidly in FPS games."
+            },
+            39: {
+                name: "Minimap",
+                description: "Small map showing immediate surroundings, player position, and key points.",
+                example: "Essential in open-world and strategy games, displayed in a corner of the screen."
+            },
+            40: {
+                name: "Compass",
+                description: "Shows cardinal directions (N, S, E, W) and often objective markers.",
+                example: "Displayed at the top of the screen in open-world games for navigation."
+            },
+            41: {
+                name: "Objective Marker/Arrow",
+                description: "Icon or arrow pointing towards the current main goal.",
+                example: "Displayed as an arrow or icon on the HUD or in the game world."
+            },
+            42: {
+                name: "Objective Text",
+                description: "Description of the current primary/secondary objective(s).",
+                example: "Displayed in a dedicated objective area or as on-screen text."
+            },
+            43: {
+                name: "Waypoint Marker",
+                description: "Custom marker placed by the player on the map/minimap.",
+                example: "Displayed as a custom icon on the map and in the game world."
+            },
+            44: {
+                name: "Quest Log Indicator",
+                description: "Icon showing active quests, often with number (e.g., !, 3).",
+                example: "Displayed as an icon with a number indicating active quests."
+            },
+            45: {
+                name: "Sub-Objective List",
+                description: "Checklist of smaller tasks within a larger objective.",
+                example: "Displayed as a list of tasks that update as they are completed."
+            },
+            46: {
+                name: "Distance to Objective",
+                description: "Numerical distance to the current goal (e.g., 150m).",
+                example: "Displayed near the objective marker or compass for navigation."
+            },
+            47: {
+                name: "Map Ping/Marker System",
+                description: "Icons placed by players (or the game) on the map/minimap for communication.",
+                example: "Essential in multiplayer games for team coordination."
+            },
+            48: {
+                name: "Location Name",
+                description: "Text showing the current area/zone name.",
+                example: "Displayed when entering new areas in open-world games."
+            },
+            49: {
+                name: "Pathfinding Indicator",
+                description: "(Less common) A line or trail showing the suggested route.",
+                example: "Displayed as a glowing path on the ground in some adventure games."
+            },
+            50: {
+                name: "Inventory Access Icon",
+                description: "Button prompt to open the full inventory screen (e.g., 'I').",
+                example: "Displayed as a small icon or text reminder of the inventory key."
+            },
+            51: {
+                name: "Quick Slot Indicators",
+                description: "Icons showing items bound to quick-access keys (e.g., 1-8 keys).",
+                example: "Displayed as a bar of item icons for quick access in RPGs."
+            },
+            52: {
+                name: "Selected Quick Slot Highlight",
+                description: "Shows which quick slot is currently active.",
+                example: "Displayed as a highlight or border around the active quick slot."
+            },
+            53: {
+                name: "Equipment Slots",
+                description: "Visual representation of equipped gear (weapon, armor, accessory slots).",
+                example: "Displayed in the character menu or as a simplified HUD element."
+            },
+            54: {
+                name: "Character Portrait",
+                description: "Small image of the player character (common in RPGs).",
+                example: "Displayed in the HUD or menus to represent the player character."
+            },
+            55: {
+                name: "Party Member Status",
+                description: "Health/mana bars and icons for AI or co-op companions.",
+                example: "Essential in party-based RPGs, displayed as a party status bar."
+            },
+            56: {
+                name: "Pet/Companion Status",
+                description: "Health/status for summoned creatures or pets.",
+                example: "Displayed as a small health bar or icon for active companions."
+            },
+            57: {
+                name: "Vehicle Health/Armor Bar",
+                description: "Shows damage to the vehicle.",
+                example: "Displayed as a health bar when operating vehicles in action games."
+            },
+            58: {
+                name: "Vehicle Speedometer",
+                description: "Current speed (KPH/MPH).",
+                example: "Displayed as a dial or数字 in racing and vehicle-based games."
+            },
+            59: {
+                name: "Vehicle Tachometer/RPM Gauge",
+                description: "Engine revolutions per minute.",
+                example: "Displayed as a dial in racing simulators for gear shifting."
+            },
+            60: {
+                name: "Vehicle Fuel Gauge",
+                description: "Remaining fuel (if applicable).",
+                example: "Essential in survival or realistic driving games."
+            },
+            61: {
+                name: "Vehicle Weapon/Ammo",
+                description: "Ammo count for vehicle-mounted weapons.",
+                example: "Displayed when operating armed vehicles in action games."
+            },
+            62: {
+                name: "Vehicle Special Ability/Boost Meter",
+                description: "Charge for boost, special weapons, etc.",
+                example: "Displayed as a bar that fills and depletes with special vehicle abilities."
+            },
+            63: {
+                name: "Landing Gear/Flight Mode Indicator",
+                description: "Shows current state of aircraft.",
+                example: "Critical in flight simulators and space games."
+            },
+            64: {
+                name: "Vehicle System Status",
+                description: "Icons showing damage to specific parts (engine, wings, tires).",
+                example: "Displayed as a schematic with damaged parts highlighted."
+            },
+            65: {
+                name: "Horse Stamina Bar",
+                description: "For mountable animals.",
+                example: "Displayed when riding mounts in open-world RPGs."
+            },
+            66: {
+                name: "Interaction Prompt",
+                description: "Icon and text/button when an object/NPC can be interacted with (e.g., 'E - Open Door').",
+                example: "Displayed as contextual prompts when approaching interactive objects."
+            },
+            67: {
+                name: "Loot Indicator",
+                description: "Icon showing an item can be picked up (e.g., glowing outline, 'F - Take').",
+                example: "Displayed as glowing objects or prompts near lootable items."
+            },
+            68: {
+                name: "Talk Icon",
+                description: "Prompt indicating an NPC can be spoken to.",
+                example: "Displayed as a speech bubble or icon above talkable NPCs."
+            },
+            69: {
+                name: "Crouch/Prone Indicator",
+                description: "Icon showing current stance (standing, crouching, prone).",
+                example: "Displayed as a stance icon in tactical shooters."
+            },
+            70: {
+                name: "Stealth Meter",
+                description: "Shows visibility level to enemies (e.g., eye icon opening/closing, meter filling).",
+                example: "Essential in stealth games, displayed as an eye icon or visibility meter."
+            },
+            71: {
+                name: "Sound Meter",
+                description: "Shows noise level generated by the player (relevant for stealth).",
+                example: "Displayed as a meter that fills when making loud noises in stealth games."
+            },
+            72: {
+                name: "Cover Indicator",
+                description: "Shows when the player is in cover (e.g., icon change, shield effect).",
+                example: "Displayed as an icon or visual effect when taking cover in cover-based shooters."
+            },
+            73: {
+                name: "Grappling Hook Indicator",
+                description: "Shows reticle for valid grapple points or line tension.",
+                example: "Displayed as a special reticle when using grappling hooks in action games."
+            },
+            74: {
+                name: "Climbing Stamina/Progress Bar",
+                description: "Shows stamina or height progress while climbing.",
+                example: "Displayed as a bar that depletes during climbing sequences."
+            },
+            75: {
+                name: "Swimming Depth Indicator",
+                description: "Shows current depth underwater.",
+                example: "Displayed as a depth meter in underwater sections of games."
+            },
+            76: {
+                name: "Quick Time Event (QTE) Prompt",
+                description: "Button icons appearing during scripted sequences.",
+                example: "Displayed as large button prompts during cinematic QTEs."
+            },
+            77: {
+                name: "Dialogue Choice Indicator",
+                description: "Shows available dialogue options (often numbered or with icons).",
+                example: "Displayed as dialogue options with corresponding button prompts."
+            },
+            78: {
+                name: "Crafting Queue Indicator",
+                description: "Shows items being crafted and their progress.",
+                example: "Displayed as a progress bar or list in crafting systems."
+            },
+            79: {
+                name: "Score/Points",
+                description: "Current player/team score.",
+                example: "Essential in competitive multiplayer games, displayed prominently."
+            },
+            80: {
+                name: "Time Limit",
+                description: "Remaining time in a timed mission/mode (e.g., 05:42).",
+                example: "Displayed as a countdown timer in time-limited game modes."
+            },
+            81: {
+                name: "Round Indicator",
+                description: "Current round number in round-based games (e.g., Round 3/5).",
+                example: "Displayed in round-based multiplayer matches."
+            },
+            82: {
+                name: "Kill/Death Ratio (KDR)",
+                description: "Common in competitive shooters.",
+                example: "Displayed in scoreboards or persistent HUD in competitive games."
+            },
+            83: {
+                name: "Team Score/Status",
+                description: "Scores and status of opposing teams.",
+                example: "Displayed in team-based multiplayer games."
+            },
+            84: {
+                name: "Ping/Latency Indicator",
+                description: "Shows connection quality to the server (e.g., 45ms).",
+                example: "Essential in online multiplayer games for connection monitoring."
+            },
+            85: {
+                name: "FPS Counter",
+                description: "Frames Per Second display (often optional for debugging).",
+                example: "Displayed as a number in corner of screen for performance monitoring."
+            },
+            86: {
+                name: "Notification Feed",
+                description: "Scrolling text showing game events (e.g., 'PlayerX killed PlayerY', 'Objective Captured').",
+                example: "Displayed as a scrolling feed in multiplayer games."
+            },
+            87: {
+                name: "Warning/Alert Icons",
+                description: "Icons for critical events (low health, incoming missile, objective under attack).",
+                example: "Displayed as prominent icons with sound effects for urgent events."
+            },
+            88: {
+                name: "Pause Menu Indicator",
+                description: "Icon or text showing the game is paused.",
+                example: "Displayed as a 'PAUSED' text or icon when game is paused."
+            },
+            89: {
+                name: "Saving Indicator",
+                description: "Icon or animation showing the game is saving progress.",
+                example: "Displayed as a spinning icon or 'Saving...' text during auto-saves."
+            },
+            90: {
+                name: "Achievement/Trophy Unlock Notification",
+                description: "Pop-up showing an achievement was earned.",
+                example: "Displayed as a pop-up notification when achievements are unlocked."
+            },
+            91: {
+                name: "New Item/Level Up Notification",
+                description: "Pop-up for acquired items or level gains.",
+                example: "Displayed as a notification when obtaining new items or leveling up."
+            },
+            92: {
+                name: "Voice Chat Indicator",
+                description: "Icons showing who is speaking in multiplayer.",
+                example: "Displayed as an icon next to speaking players' names."
+            },
+            93: {
+                name: "Diegetic UI Elements",
+                description: "Information integrated into the game world (e.g., ammo count on the gun itself, health display on a character's arm device).",
+                example: "Displayed as part of the game world rather than as a HUD overlay."
+            },
+            94: {
+                name: "Dynamic HUD Elements",
+                description: "Parts of the HUD that appear/disappear or change based on context (e.g., weapon HUD only visible when aiming, stealth meter only when hidden).",
+                example: "Context-sensitive elements that appear only when relevant."
+            },
+            95: {
+                name: "Objective Pathing",
+                description: "Subtle visual trail or light leading towards the objective.",
+                example: "Displayed as a glowing path or light beam guiding the player."
+            },
+            96: {
+                name: "Resource Gathering Indicator",
+                description: "Shows progress when harvesting materials.",
+                example: "Displayed as a progress bar when gathering resources in survival games."
+            },
+            97: {
+                name: "Environmental Interaction Clues",
+                description: "Subtle highlights or icons showing interactive objects in the environment.",
+                example: "Displayed as subtle glows or outlines on interactive objects."
+            },
+            98: {
+                name: "Accessibility Options Indicators",
+                description: "Icons showing active accessibility features (e.g., high contrast mode, subtitles on).",
+                example: "Displayed as small icons indicating active accessibility settings."
+            },
+            99: {
+                name: "Customizable HUD Elements",
+                description: "Areas the player can resize, reposition, or toggle on/off.",
+                example: "Elements that can be customized in the game's settings menu."
+            },
+            100: {
+                name: "HUD Opacity/Scaling Slider",
+                description: "(Not a visible element, but a crucial *design consideration* for player customization).",
+                example: "A slider in settings that adjusts HUD transparency and size."
+            }
+        };
+
+        // Modal functionality
+        const modal = document.getElementById('hudModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalExample = document.getElementById('modalExample');
+        const closeModal = document.getElementById('closeModal');
+
+        // Open modal when HUD item is clicked
+        document.querySelectorAll('.hud-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const element = hudElements[id];
+                
+                if (element) {
+                    modalTitle.textContent = `${id}. ${element.name}`;
+                    modalDescription.textContent = element.description;
+                    modalExample.textContent = element.example;
+                    modal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Search functionality
+        const searchBox = document.querySelector('.search-box');
+        const searchBtn = document.querySelector('.search-btn');
+
+        function performSearch() {
+            const searchTerm = searchBox.value.toLowerCase();
+            const items = document.querySelectorAll('.hud-item');
+            
+            items.forEach(item => {
+                const name = item.querySelector('.hud-item-name').textContent.toLowerCase();
+                if (name.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    item.style.border = '2px solid var(--accent)';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        searchBox.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
